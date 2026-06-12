@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>留资页文案审查报告</title>
+<style>
+  :root{
+    --bg:#f5f7fa; --card:#ffffff; --accent:#3a8a78; --accent2:#2b5c8a;
+    --text:#1f2d3d; --muted:#6b7c93; --bad:#d9534f; --good:#2e8b57;
+    --border:#e3e8ee;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; font-family:-apple-system,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--bg); color:var(--text); line-height:1.6; padding:32px 16px 80px;
+  }
+  .container{max-width:920px; margin:0 auto;}
+  h1{font-size:26px; margin-bottom:4px;}
+  .subtitle{color:var(--muted); margin-bottom:32px; font-size:14px;}
+  h2.section-title{
+    font-size:20px; margin:48px 0 16px; padding-bottom:8px;
+    border-bottom:3px solid var(--accent); color:var(--accent2);
+  }
+  .qa{
+    background:var(--card); border:1px solid var(--border); border-radius:10px;
+    padding:16px 20px; margin-bottom:14px;
+  }
+  .qa .q{font-weight:600; color:var(--accent2); margin-bottom:8px;}
+  .qa .q::before{content:"Q: "; color:var(--bad); font-weight:700;}
+  .qa .a::before{content:"A: "; color:var(--good); font-weight:700;}
+  .step-card{
+    background:var(--card); border:1px solid var(--border); border-radius:12px;
+    margin-bottom:24px; overflow:hidden; box-shadow:0 1px 3px rgba(0,0,0,.04);
+  }
+  .step-header{
+    background:var(--accent2); color:#fff; padding:10px 20px; font-weight:600; font-size:15px;
+  }
+  .step-body{padding:20px;}
+  table.diff{width:100%; border-collapse:collapse; font-size:14px;}
+  table.diff th{
+    text-align:left; padding:8px 10px; background:#eef2f6; color:var(--muted);
+    font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:.5px;
+  }
+  table.diff td{padding:10px 10px; border-bottom:1px solid var(--border); vertical-align:top;}
+  table.diff tr:last-child td{border-bottom:none;}
+  .orig{color:var(--bad); text-decoration:line-through; opacity:.85;}
+  .sug{color:var(--good); font-weight:600;}
+  .field-label{font-weight:600; color:var(--accent2); white-space:nowrap; width:140px;}
+  .note{
+    background:#fff8ec; border-left:4px solid #e0a800; padding:10px 14px;
+    border-radius:6px; font-size:13.5px; color:#6b5300; margin-top:10px;
+  }
+  .ok-badge{
+    display:inline-block; background:#e6f4ec; color:var(--good); font-size:12px;
+    padding:2px 8px; border-radius:6px; font-weight:600; margin-left:6px;
+  }
+  .doc-badge{
+    display:inline-block; background:#eaf1fb; color:var(--accent2); font-size:12px;
+    padding:2px 8px; border-radius:6px; font-weight:600;
+  }
+  .summary-box{
+    background:linear-gradient(135deg,#eef7f3,#e8f1fb); border-radius:12px;
+    padding:18px 22px; margin-bottom:24px; font-size:14.5px;
+  }
+  .summary-box ul{margin:8px 0 0; padding-left:22px;}
+  code{background:#eef2f6; padding:2px 5px; border-radius:4px; font-size:13px;}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>留资页（Onboarding Quiz）文案审查报告</h1>
+  <div class="subtitle">基于 DE_留资页选择For_my_child / For_myself 两份文档 · 面向英文母语表达准确性与转化体验的修订建议</div>
+
+  <div class="summary-box">
+    <strong>核心结论先行：</strong>
+    <ul>
+      <li>首页文案 "Boost your child's English skills" 确实<strong>不应在分流之前出现</strong>，建议改为中性表达。</li>
+      <li>"For my child" 流程中，Step2/Step3 的代词逻辑（you / your child）有明显错误，需统一修正。</li>
+      <li>Step4 的 "comfortable starting point" 偏口语、不够专业，建议改为更精准的 "entry point"。</li>
+      <li>Step5 选择后弹出的"卖点说明页"建议<strong>保留但优化形式</strong>（见下方详细建议），而非直接删除。</li>
+      <li>"English they'll/you'll actually use" 确实是偏中文直译的表达，建议替换为更地道的说法。</li>
+      <li>最终生成页的标点与代词需要统一规范（Save Olivia's plan... → 标点+代词修正）。</li>
+    </ul>
+  </div>
+
+  <!-- ===================== 第一部分：问题解答 ===================== -->
+  <h2 class="section-title">一、文档中提出的疑问 · 解答</h2>
+
+  <div class="qa">
+    <div class="q">首页 "Boost your child's English skills anytime, anywhere" 是否应该在用户尚未选择"为孩子/为自己"之前出现？</div>
+    <div class="a">是的，这个判断完全正确。落地页是在 Step1 分流之前展示的，此时面向的是<strong>未分流的全部用户</strong>（包括成人自学者），出现 "your child" 会造成认知错位，部分用户可能因此误以为这是儿童专属App而流失。建议改为不预设学习者身份的中性表达，详见下方"首页"修改建议。</div>
+  </div>
+
+  <div class="qa">
+    <div class="q">"Just a few quick questions to understand your goals and preferences" 是否可以简化为 "Just a few quick questions to get started"？如何兼顾专业度与亲和力？</div>
+    <div class="a">
+      可以简化，但"to get started"会丢失"这几个问题是有目的的（用于个性化）"这层信息，对后续愿意填写完整信息有一定削弱作用。建议保留"目的说明"但精简措辞，例如：<br>
+      <strong>"Hi, I'm Dino! Just a few quick questions so I can personalize your learning plan."</strong><br>
+      这样既比原文简洁，又通过"personalize your learning plan"传达专业度（AI会据此定制），同时 "Hi, I'm Dino!" 本身已经承担了亲和力的功能，不需要额外堆砌温度词汇。
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q">Step2（选名字）页面 "We will call you by this name." 在 For my child 流程中，you 是否应替换为 your child？</div>
+    <div class="a">是的，这是一个明确的逻辑错误。在"For my child"分支下，问的是孩子的名字，但 "We will call you by this name" 中的 "you" 仍指代家长本人，逻辑断裂。应改为 <strong>"We'll call your child by this name."</strong> 与标题 "What's your child's name?" 保持一致的指代对象。</div>
+  </div>
+
+  <div class="qa">
+    <div class="q">Step3（选年龄）页面提示语中的 "for you and your child" 在已选择 "For my child" 后是否应简化为 "for you"（For myself 流程）或去掉 "and"（For my child 流程）？</div>
+    <div class="a">
+      正确，两个分支需要分别处理：<br>
+      · <strong>For my child 分支</strong>：标题已是 "How old is your child?"，正文 "This helps us create a proper account for you and your child" 中 "for you" 指代不明（家长账号本来就已存在/在创建中），建议直接改为 <strong>"This helps us recommend the right starting level for your child."</strong>（不再纠结account的措辞，回到"为推荐合适级别"这一核心目的，逻辑更顺）<br>
+      · <strong>For myself 分支</strong>：标题是 "How old are you?"，正文不应再出现 "your child"，应改为 <strong>"This helps us recommend the right starting level for you."</strong>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q">Step3之后的"说明插页"（卖点展示页）是否有必要？是否打乱了信息收集的节奏？</div>
+    <div class="a">
+      建议<strong>保留，但优化呈现方式和位置</strong>，理由如下：<br>
+      1）从用户心理角度，连续5步选择题容易产生"问卷疲劳"，中间适当插入"价值确认"页，能降低中途放弃率（这是很多教育类App onboarding的常见设计模式）。<br>
+      2）但当前位置（Step3之后、Step4之前）确实显得突兀，因为这是<strong>第一次插入</strong>，用户尚未进入"节奏"就被打断。<br>
+      <strong>优化建议</strong>：<br>
+      · 方案A（推荐）：将说明页改为<strong>更轻量的过渡条/Toast式提示</strong>（1行文字+图标，1-2秒自动消失或仅占屏幕小部分），而非整页跳转，减少"打断感"。<br>
+      · 方案B：把说明文案中的核心卖点，<strong>融合进问题页本身的副标题</strong>（比如Step3标题下方副标题直接强化"个性化"价值），从而砍掉这一整页。<br>
+      · 不建议直接删除——它承载着"为什么要填这些信息"的信任建立功能，尤其对犹豫的用户。
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q">Step4 "starting point" 还是 "entry point" 更合适？"comfortable" 是否不妥？整句改为 "We'll recommend the entry point that best fits your child / you" 是否更专业且有温度？</div>
+    <div class="a">
+      <strong>"entry point" 更准确、更专业</strong>。"starting point" 偏口语化、泛指任意起点；"entry point" 在教育产品语境中特指"分级课程体系中的入口级别"，与App的"分级推荐"机制更吻合，显得更体系化、更专业。<br><br>
+      "comfortable starting point" 的问题在于：<strong>"comfortable"传递的是"舒适、不挑战"</strong>，这与"科学评估并推荐合适级别"这一专业定位有些违和——容易让人感觉"随便给你定一个不会太难的"，而非"基于评估精准匹配"。<br><br>
+      建议采纳并略微优化为：<br>
+      · For my child: <strong>"We'll recommend the entry point that best fits your child."</strong> ✅<br>
+      · For myself: <strong>"We'll recommend the entry point that best fits you."</strong> ✅<br>
+      这两句既专业（entry point + recommend的精准匹配感），又有温度（best fits 体现"为你定制"的关怀）。完全可以采纳。
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q">Step5选择后弹出的卖点说明页（4张不同主题卡片）是否有必要？是否需要换一种形式？</div>
+    <div class="a">
+      与Step3后的说明页类似，<strong>建议保留但调整形式</strong>。这4张卡片其实是根据用户选择的"目标"动态展示对应的价值主张（如选择"Daily conversation & travel"对应"English in daily life"卡片），这是<strong>很有效的个性化展示</strong>，能让用户感到"这个App懂我"。<br><br>
+      但作为<strong>独立整页且需要点击"继续"才能跳转</strong>，确实在5步问卷的最后阶段显得冗余（用户此刺更想快点看到结果）。<br>
+      <strong>优化建议</strong>：将这张"价值确认卡"与<strong>最后的"生成计划页"合并展示</strong>——例如在生成计划页顶部，根据用户选择的目标动态插入一句对应的价值文案（如"Built for: Daily conversation & travel — practice English in real-life situations"），而不再单独占一整页、增加一次"继续"点击。这样既保留了个性化价值传达，又减少了流程步骤。
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q">选择 "Daily conversation & travel" 后展示的卡片标题 "English they'll actually use" / "English you'll actually use" 是否是中文直译、不够地道？改为 "English in daily life" 是否更自然？</div>
+    <div class="a">
+      "English they'll/you'll actually use" 本身<strong>在英语里是可以理解且偏口语化的表达</strong>（强调"学了真正用得上的英语"，常见于语言学习类营销文案，并非生硬翻译），但确实带有一点"销售话术"的意味，且与同组其他三张卡片（"Speak from the very first lesson" / "Stronger English for school" / "A clear path from Lesson 1 onward" / "Easy to start, easy to stick with"）相比，<strong>句式风格不统一</strong>——其他标题都是"能力/路径"导向的短句，而这一条更偏"反问/强调"语气。<br><br>
+      "English in daily life" 更简洁、风格上更贴近其他卡片，但略显平淡，丢失了"actually use"想强调的"实用、非应试"对比意味。<br><br>
+      <strong>建议</strong>：在保留"实用对比"语感的同时统一句式风格，例如：<br>
+      · <strong>"Real English for everyday life"</strong>（For myself 和 For my child 均适用，统一指代）<br>
+      或更贴合该目标选项的措辞：<br>
+      · <strong>"English for daily life and travel"</strong>（直接呼应用户选的 "Daily conversation & travel" 目标，相关性更强）<br><br>
+      两种方案都比直接用 "in daily life" 平铡叙述更有营销张力，同时避免了 "actually use" 略显刻意的语气。
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q">最终计划生成页 "Save Olivia's plan and start your first class" / "Save Liam's plan and start your first class" 的标点和代词是否需要调整？</div>
+    <div class="a">
+      两个问题都成立：<br>
+      1）<strong>标点</strong：这是一句包含两个并列动作的祈使句标题，作为大标题（heading）<strong>不需要句末标点</strong>（与同级别其他标题如 "Who's learning?" 风格不同——那是疑问句需要问号；这是陈述/祈使句，遵循英文UI标题惯例，行末不加句号）。<br>
+      2）<strong>代词</strong>：<br>
+      &nbsp;&nbsp;· For my child 流程（Olivia 是孩子）：<code>start your first class</code> 中的 "your" 指代不明——是孩子的课还是家长的？建议改为 <strong>"start the first class"</strong>（用 "the" 规避代词歧义，"the first class"指代刚生成的这个学习计划里的第一课，清晰且简洁）。<br>
+      &nbsp;&nbsp;· For myself 流程（Liam 是用户本人）：同样建议把 "your first class" 改为 <strong>"the first class"</strong>，保持两个文档措辞统一，且避免"Liam's plan...your first class"中一会儿第三人称一会儿第二人称的割裂感。<br><br>
+      统一后：<strong>"Save {Name}'s plan and start the first class"</strong>（无句末标点）。
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q">（For myself 文档）建议：将Step3后的"说明插页"改为最开始就告知用户"以下5个问题用于确定学习起点，请如实填写"，这样是否更好？</div>
+    <div class="a">
+      这是一个很好的<strong>补充思路而非替代方案</strong>。建议<strong>两者结合</strong>：<br>
+      · 在<strong>最开始（首页或Step1之前的引导语）</strong>就简要说明"接下来几个问题将用于个性化推荐"，建立预期、降低中途的疑惑感；<br>
+      · 中间的说明插页则<strong>不再承担"解释为什么要填"的功能</strong>，而是转型为前面提到的"轻量价值确认/过渡"，主要起到节奏调节和情绪激励的作用（"太棒了，马上就好"之类）。<br>
+      这样首尾呼应：开头建立信任与预期，中间维持动力，结尾交付结果，整体流程会更连贯。
+    </div>
+  </div>
+
+  <!-- ===================== 第二部分：逐页文案修改建议 ===================== -->
+  <h2 class="section-title">二、逐页英文文案修改建议</h2>
+
+  <!-- 首页 -->
+  <div class="step-card">
+    <div class="step-header">首页（Landing Page）<span class="doc-badge" style="margin-left:8px;background:rgba(255,255,255,.2);color:#fff;">两份文档通用</span></div>
+    <div class="step-body">
+      <table class="diff">
+        <tr><th style="width:140px;">字段</th><th>原文</th><th>修改建议</th></tr>
+        <tr>
+          <td class="field-label">副标题</td>
+          <td class="orig">Boost your child's English skills anytime, anywhere.</td>
+          <td class="sug">Personalized English lessons for kids and adults — anytime, anywhere.</td>
+        </tr>
+      </table>
+      <div class="note">原文预设了"为孩子学习"的场景，与后续Step1的"For my child / For myself"分流逻辑冲突。修改后的文案中性、覆盖两类人群，同时保留"anytime, anywhere"的核心卖点和节奏感。备选更简短版本：<strong>"Your personal AI English coach — for the whole family."</strong></div>
+    </div>
+  </div>
+
+  <!-- 引导语页 -->
+  <div class="step-card">
+    <div class="step-header">引导语页（"Hi, I'm Dino" 过渡页）<span class="doc-badge" style="margin-left:8px;background:rgba(255,255,255,.2);color:#fff;">两份文档通用</span></div>
+    <div class="step-body">
+      <table class="diff">
+        <tr><th style="width:140px;">字段</th><th>原文</th><th>修改建议</th></tr>
+        <tr>
+          <td class="field-label">正文</td>
+          <td class="orig">Hi, I'm Dino! Just a few quick questions to understand your goals and preferences.</td>
+          <td class="sug">Hi, I'm Dino! Just a few quick questions so I can personalize your learning plan.</td>
+        </tr>
+      </table>
+      <div class="note">"personalize your learning plan" 比 "understand your goals and preferences" 更短、更具体，且直接点出"问这些问题→生成专属计划"的因果关系，提升填写动力。</div>
+    </div>
+  </div>
+
+  <!-- Step1 -->
+  <div class="step-card">
+    <div class="step-header">Step 1 of 5 — Who's learning?<span class="doc-badge" style="margin-left:8px;background:rgba(255,255,255,.2);color:#fff;">两份文档通用，无修改</span></div>
+    <div class="step-body">
+      <table class="diff">
+        <tr><th style="width:140px;">字段</th><th>原文</th><th>评估</th></tr>
+        <tr>
+          <td class="field-label">标题</td>
+          <td>Who's learning?</td>
+          <td><span class="ok-badge">表达自然，无需修改</span></td>
+        </tr>
+        <tr>
+          <td class="field-label">副标题</td>
+          <td>We'll personalize lessons based on who's learning.</td>
+          <td><span class="ok-badge">地道，呼应"个性化"主线</span></td>
+        </tr>
+        <tr>
+          <td class="field-label">选项</td>
+          <td>For my child / For myself</td>
+          <td><span class="ok-badge">简洁清晰</span></td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- Step2 -->
+  <div class="step-card">
+    <div class="step-header">Step 2 of 5 — 姓名页</div>
+    <div class="step-body">
+      <table class="diff">
+        <tr><th style="width:140px;">字段</th><th>分支</th><th>原文</th><th>修改建议</th></tr>
+        <tr>
+          <td class="field-label" rowspan="2">标题</td>
+          <td>For my child</td>
+          <td>What's your child's name?</td>
+          <td><span class="ok-badge">无需修改</span></td>
+        </tr>
+        <tr>
+          <td>For myself</td>
+          <td>What's your name?</td>
+          <td><span class="ok-badge">无需修改</span></td>
+        </tr>
+        <tr>
+          <td class="field-label" rowspan="2">副标题</td>
+          <td>For my child</td>
+          <td class="orig">We will call you by this name.</td>
+          <td class="sug">We'll call your child by this name.</td>
+        </tr>
+        <tr>
+          <td>For myself</td>
+          <td>We will call you by this name.</td>
+          <td><span class="ok-badge">正确，无需修改</span></td>
+        </tr>
+      </table>
+      <div class="note">For my child 分支下，副标题指代对象（you）与标题（your child's name）不一致，需统一改为 your child。顺手将 "We will" 改为 "We'll"，与 Step1 副标题中的缩写风格保持一致。</div>
+    </div>
+  </div>
+
+  <!-- Step3 -->
+  <div class="step-card">
+    <div class="step-header">Step 3 of 5 — 年龄页</div>
+    <div class="step-body">
+      <table class="diff">
+        <tr><th style="width:140px;">字段</th><th>分支</th><th>原文</th><th>修改建议</th></tr>
+        <tr>
+          <td class="field-label" rowspan="2">标题</td>
+          <td>For my child</td>
+          <td>How old is your child?</td>
+          <td><span class="ok-badge">无需修改</span></td>
+        </tr>
+        <tr>
+          <td>For myself</td>
+          <td>How old are you?</td>
+          <td><span class="ok-badge">无需修改</span></td>
+        </tr>
+        <tr>
+          <td class="field-label" rowspan="2">副标题</td>
+          <td>For my child</td>
+          <td class="orig">This helps us create a proper account for you and your child.</td>
+          <td class="sug">This helps us recommend the right starting level for your child.</td>
+        </tr>
+        <tr>
+          <td>For myself</td>
+          <td class="orig">This helps us create a proper account for you and your child.</td>
+          <td class="sug">This helps us recommend the right starting level for you.</td>
+        </tr>
+      </table>
+      <div class="note">两个分支当前共用同一句副标题文案（含 "and your child"），需拆分为各自版本。同时把落点从"建账号"改为"推荐级别"，与整个问卷"用于评估推荐"的目的更一致，逻辑链路更顺：年龄 → 推荐合适的起点级别。</div>
+    </div>
+  </div>
+
+  <!-- 说明插页（Step3后） -->
+  <div class="step-card">
+    <div class="step-header">说明插页（Step3 → Step4 之间）</div>
+    <div class="step-body">
+      <p style="margin-top:0;color:var(--muted);font-size:14px;">原文（4张卡片，按内容轮播或固定展示）：</p>
+      <table class="diff">
+        <tr><th style="width:140px;">卡片</th><th>原标题</th><th>原副标题</th></tr>
+        <tr><td>卡片1</td><td>Speak from the very first lesson</td><td>Real conversations every lesson—child speaks, and the AI teacher responds. / ...waits for your answer.（自学版）</td></tr>
+        <tr><td>卡片2</td><td>Stronger English for school</td><td>Every unit builds speaking and the skills that matter in class.</td></tr>
+        <tr><td>卡片3</td><td>A clear path from Lesson 1 onward</td><td>Step-by-step levels, with progress you can track.</td></tr>
+        <tr><td>卡片4</td><td>Easy to start, easy to stick with</td><td>Begin with a bite-sized interactive lesson, enjoy on-demand listening practice anytime.</td></tr>
+      </table>
+      <div class="note">
+        <strong>建议：</strong>不删除这页传达的价值信息，而是将展示形式从"整页+继续按钮"改为<strong>轮播卡片 + 自动滚动 / 半屏弹层</strong>，用户可直接划走或1-2秒后自动进入下一步，减少额外点击与"被打断"的感觉。文案本身保留即可，无需大改，均较地道自然。
+      </div>
+    </div>
+  </div>
+
+  <!-- Step4 -->
+  <div class="step-card">
+    <div class="step-header">Step 4 of 5 — 当前水平</div>
+    <div class="step-body">
+      <table class="diff">
+        <tr><th style="width:140px;">字段</th><th>分支</th><th>原文</th><th>修改建议</th></tr>
+        <tr>
+          <td class="field-label" rowspan="2">标题</td>
+          <td>For my child</td>
+          <td>What's your child's current level?</td>
+          <td><span class="ok-badge">无需修改</span></td>
+        </tr>
+        <tr>
+          <td>For myself</td>
+          <td>What's your current level?</td>
+          <td><span class="ok-badge">无需修改</span></td>
+        </tr>
+        <tr>
+          <td class="field-label" rowspan="2">副标题</td>
+          <td>For my child</td>
+          <td class="orig">We'll pick a comfortable starting point.</td>
+          <td class="sug">We'll recommend the entry point that best fits your child.</td>
+        </tr>
+        <tr>
+          <td>For myself</td>
+          <td class="orig">We'll pick a comfortable starting point.</td>
+          <td class="sug">We'll recommend the entry point that best fits you.</td>
+        </tr>
+        <tr>
+          <td class="field-label">选项</td>
+          <td>通用</td>
+          <td colspan="2">Beginner (just starting) / Basic (know few words) / Intermediate (say simple sentences) / Advanced (speaks with confidence) <span class="ok-badge">表达地道，无需修改</span></td>
+        </tr>
+      </table>
+      <div class="note">采纳用户提出的修改方向："entry point" 替换 "starting point"，"recommend...that best fits" 替换 "pick a comfortable"，专业度与亲和力兼具。</div>
+    </div>
+  </div>
+
+  <!-- Step5 -->
+  <div class="step-card">
+    <div class="step-header">Step 5 of 5 — 学习目标</div>
+    <div class="step-body">
+      <table class="diff">
+        <tr><th style="width:140px;">字段</th><th>分支</th><th>原文</th><th>评估</th></tr>
+        <tr>
+          <td class="field-label" rowspan="2">标题</td>
+          <td>For my child</td>
+          <td>What's your child's main goal right now?</td>
+          <td><span class="ok-badge">无需修改</span></td>
+        </tr>
+        <tr>
+          <td>For myself</td>
+          <td>What's your main goal right now?</td>
+          <td><span class="ok-badge">无需修改</span></td>
+        </tr>
+        <tr>
+          <td class="field-label">副标题</td>
+          <td>通用</td>
+          <td colspan="2">We'll recommend the first lesson based on this. <span class="ok-badge">地道，无需修改</span></td>
+        </tr>
+        <tr>
+          <td class="field-label">选项</td>
+          <td>通用</td>
+          <td colspan="2">Speak with confidence / Do better in school / Follow a clear learning path / Daily conversation &amp; travel / Build an easy daily habit <span class="ok-badge">均自然地道，无需修改</span></td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- Step5后说明卡 -->
+  <div class="step-card">
+    <div class="step-header">Step5 选择后的价值确认卡（按所选目标动态展示）</div>
+    <div class="step-body">
+      <table class="diff">
+        <tr><th style="width:180px;">用户选择</th><th>原标题</th><th>修改建议</th></tr>
+        <tr><td>Speak with confidence</td><td>(对应 "Speak from the very first lesson" 等)</td><td><span class="ok-badge">保留，无需修改</span></td></tr>
+        <tr><td>Do better in school</td><td>Stronger English for school</td><td><span class="ok-badge">保留，无需修改</span></td></tr>
+        <tr><td>Follow a clear learning path</td><td>A clear path from Lesson 1 onward</td><td><span class="ok-badge">保留，无需修改</span></td></tr>
+        <tr>
+          <td>Daily conversation &amp; travel</td>
+          <td class="orig">English they'll actually use / English you'll actually use</td>
+          <td class="sug">English for daily life and travel</td>
+        </tr>
+        <tr><td>Build an easy daily habit</td><td>Easy to start, easy to stick with</td><td><span class="ok-badge">保留，无需修改</span></td></tr>
+      </table>
+      <div class="note">
+        其余四张卡片标题均为"能力/路径"型短语，风格统一；"English they'll/you'll actually use" 虽非生硬直译，但语气偏"销售反问"，与其他卡片不一致。改为 "English for daily life and travel" 既统一句式、又直接呼应用户刚选择的目标选项，相关性更强。<br><br>
+        <strong>呈现形式建议：</strong>将本组说明卡与最终"生成计划页"<strong>合并</strong>，例如在生成计划页副标题位置以一行小字呈现（如 "Built around: Daily conversation & travel"），省去一次独立的整页+继续点击。
+      </div>
+    </div>
+  </div>
+
+  <!-- 生成计划页 -->
+  <div class="step-card">
+    <div class="step-header">学习计划生成页（最终页）</div>
+    <div class="step-body">
+      <table class="diff">
+        <tr><th style="width:140px;">字段</th><th>分支</th><th>原文</th><th>修改建议</th></tr>
+        <tr>
+          <td class="field-label">For my child<br>（示例：Olivia）</td>
+          <td>—</td>
+          <td class="orig">Save Olivia's plan and start your first class.</td>
+          <td class="sug">Save Olivia's plan and start the first class</td>
+        </tr>
+        <tr>
+          <td class="field-label">For myself<br>（示例：Liam）</td>
+          <td>—</td>
+          <td class="orig">Save Liam's plan and start your first class.</td>
+          <td class="sug">Save Liam's plan and start the first class</td>
+        </tr>
+      </table>
+      <div class="note">
+        1）去掉句末句号——作为大标题/CTA文案，英文界面惯例不加句末标点；<br>
+        2）"your first class" → "the first class"：避免在已出现孩子姓名（Olivia/Liam）的语境下，"your"指代对象产生歧义（家长？孩子本人？），用"the"指代"刚生成的这份计划里的第一课"，清晰且简洁，两份文档统一处理。
+      </div>
+    </div>
+  </div>
+
+  <p style="margin-top:48px;color:var(--muted);font-size:13px;text-align:center;">
+    本报告基于上传文档逐页核对生成，可直接分享给团队成员协同确认修改项。
+  </p>
+</div>
+</body>
+</html>
